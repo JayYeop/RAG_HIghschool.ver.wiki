@@ -30,19 +30,31 @@ RAG(검색 증강 생성) 파이프라인을 구축하고 실행하는 데 필�
 관련 코드 구문:
 
 from langchain_core.messages import HumanMessage, AIMessageChunk
+
 from langchain_nvidia_ai_endpoints import ChatNVIDIA, NVIDIAEmbeddings
+
 from langchain_google_genai import ChatGoogleGenerativeAI, GoogleGenerativeAIEmbeddings
+
 from langchain.text_splitter import RecursiveCharacterTextSplitter
+
 from langchain_community.document_loaders import (
     TextLoader, UnstructuredWordDocumentLoader, UnstructuredPowerPointLoader, UnstructuredPDFLoader
 )
+
 from langchain_community.vectorstores.faiss import FAISS
+
 from langchain.storage import InMemoryStore
+
 from langchain.retriever import ParentDocumentRetriever
+
 from langchain_core.output_parsers import StrOutputParser
+
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
+
 from langchain_core.documents import Document
+
 from langchain.chains import create_history_aware_retriever, create_retrieval_chain
+
 from langchain.chains.combine_documents import create_stuff_documents_chain
 
 **2. 함수 그룹 (Function Groups)**
